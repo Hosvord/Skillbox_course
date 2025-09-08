@@ -2,16 +2,16 @@
 
 $textStorage = [];
 
-function add (string $title, string $text, array &$textStorage ):void
+function add(string $title, string $text, array &$textStorage): void
 {
     $textStorage[] = ['title' => $title, 'text' => $text];
 }
 
-add('title1', 'text1',$textStorage);
-add('title2', 'text2',$textStorage);
+add('title1', 'text1', $textStorage);
+add('title2', 'text2', $textStorage);
 var_dump($textStorage);
 
-function remove (int $index, array &$textStorage):bool
+function remove(int $index, array &$textStorage): bool
 {
     if (array_key_exists($index, $textStorage)) {
         unset($textStorage[$index]);
@@ -24,7 +24,7 @@ var_dump(remove(0, $textStorage));
 var_dump(remove(5, $textStorage));
 var_dump($textStorage);
 
-function edit (int $index,string $title, string $text, array &$textStorage ):bool
+function edit(int $index, string $title, string $text, array &$textStorage): bool
 {
     if (array_key_exists($index, $textStorage)) {
         if ($title !== '') {
@@ -38,8 +38,8 @@ function edit (int $index,string $title, string $text, array &$textStorage ):boo
     return false;
 }
 
-var_dump(edit(1,'title222222', '',$textStorage ));
+var_dump(edit(1, 'title222222', '', $textStorage));
 
 var_dump($textStorage);
 
-var_dump(edit(0, '', 'title222222',$textStorage));
+var_dump(edit(0, '', 'title222222', $textStorage));
