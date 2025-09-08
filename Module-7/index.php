@@ -36,6 +36,8 @@ do {
 
     searchFile($searchRoot, $searchName, $searchResult);
 
+    $searchResult = array_filter($searchResult, 'filesize');
+
     echo empty($searchResult)
         ? "Файл не найден."
         : implode("\n", $searchResult);
