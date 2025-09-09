@@ -9,17 +9,17 @@ function searchFile(string $searchRoot, string $searchName, array &$searchResult
 
     foreach ($dirItems as $itemName) {
 
-        if($itemName === '.' || $itemName === '..') {
+        if ($itemName === '.' || $itemName === '..') {
             continue;
         }
 
         $path = $searchRoot . DIRECTORY_SEPARATOR . $itemName;
 
-        if(is_dir($path)) {
+        if (is_dir($path)) {
             searchFile($path, $searchName, $searchResult);
         }
 
-        if(is_file($path) && $itemName === $searchName) {
+        if (is_file($path) && $itemName === $searchName) {
             $searchResult[] = $path;
         }
 
