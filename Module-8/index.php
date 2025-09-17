@@ -10,8 +10,7 @@ class TelegraphText
     private const EXTENSION = 'txt'; // формат файла
     private const STORAGE_PATH = __DIR__ . DIRECTORY_SEPARATOR . 'texts' . DIRECTORY_SEPARATOR; // папка для файлов
 
-    // Геттеры для приватных полей
-    public function getTitle(): string { return $this->title; }
+
     public function __construct(string $title, string $text, string $author)
     {
         $this->title = $title;
@@ -19,6 +18,12 @@ class TelegraphText
         $this->author = $author;
         $this->published = self::generateDate();
         $this->slug = self::generateSlug($this->title);
+    }
+
+    // Геттеры для приватных полей
+    public function getTitle(): string
+    {
+        return $this->title;
     }
 
     private static function getFilePath(string $slug): string
@@ -100,7 +105,7 @@ class TelegraphText
     }
 }
 
-$text = new TelegraphText('hello world', 'text text text','Roman');
+$text = new TelegraphText('hello world', 'text text text', 'Roman');
 print_r($text);
 
 $text->editText('hello word word', 'text text text text');
@@ -112,7 +117,7 @@ echo $textSlug . PHP_EOL;
 $text = TelegraphText::loadText($textSlug);
 echo $text->getTitle() . PHP_EOL;
 
-$text->editText('word hello','text1 text1 text1 text1');
+$text->editText('word hello', 'text1 text1 text1 text1');
 print_r($text);
 
 $textSlug = $text->storeText();
